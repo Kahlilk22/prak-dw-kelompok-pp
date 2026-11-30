@@ -672,6 +672,7 @@ html {
 }
 
 .item-thumb {
+  position: relative;
   height: auto;
   aspect-ratio: 4 / 3;
   overflow: hidden;
@@ -793,4 +794,112 @@ html {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ===== Peta (Leaflet) ===== */
+.peta-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 30px rgba(14, 47, 54, 0.08);
+}
+.peta { height: 460px; width: 100%; z-index: 0; }
+.peta--form { height: 320px; }
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid #fff;
+  box-shadow: 0 3px 8px rgba(14, 47, 54, 0.35);
+}
+.pin b { transform: rotate(45deg); font-size: 14px; line-height: 1; }
+.pin-barang { background: var(--petrol); color: #fff; }
+.pin-serah { background: var(--marigold); color: var(--petrol); }
+
+.legend { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.legend--barang { background: var(--petrol); }
+.legend--serah { background: var(--marigold); }
+
+.peta-daftar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+.peta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.peta-item:hover { border-color: var(--petrol-2); transform: translateX(2px); }
+.peta-item strong { display: block; font-size: 14px; }
+.peta-item small { color: var(--muted); font-size: 12px; }
+.peta-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--petrol);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.peta-item--serah .peta-no { background: var(--marigold); color: var(--petrol); }
+
+.leaflet-popup-content { font-family: var(--font-body); font-size: 13px; line-height: 1.5; }
+.leaflet-popup-content .btn { color: #fff; }
+
+@media (max-width: 991.98px) {
+  .peta { height: 360px; }
+  .peta-daftar { max-height: none; }
+}
+
+
+/* Barang yang dilaporkan pengguna tanpa foto */
+.item-thumb-kosong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--petrol);
+  opacity: 0.55;
+}
+
+/* Status klaim */
+.badge-status {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--marigold);
+  color: var(--petrol);
+  font-weight: 700;
+}
+
+.status-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  box-shadow: 0 2px 8px rgba(14, 47, 54, 0.2);
+}
+
+.item-card.is-diklaim .item-thumb img {
+  filter: saturate(0.55);
 }
