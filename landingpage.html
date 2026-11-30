@@ -12,6 +12,7 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Fraunces:opsz,wght@9..144,700&display=swap">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Fraunces:opsz,wght@9..144,700&display=swap"></noscript>
 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-landing">
@@ -36,6 +37,7 @@
           <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
           <li class="nav-item"><a class="nav-link" href="#cara-kerja">Cara kerja</a></li>
           <li class="nav-item"><a class="nav-link" href="#barang">Barang temuan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#peta">Peta</a></li>
           <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
         </ul>
         <div class="d-flex gap-2">
@@ -55,8 +57,8 @@
           <h1 class="headline headline--hero">Temukan barangmu, <span class="mark">kembalikan</span> ke pemiliknya.</h1>
           <p class="lead-text">Kehilangan dompet, kunci, atau ponsel? Cari di daftar barang temuan, atau laporkan supaya orang lain bisa membantu mengembalikannya.</p>
 
-          <form class="hero-search input-group" action="#barang" role="search">
-            <input type="search" class="form-control" placeholder="Cari barang, misalnya dompet hitam" aria-label="Cari barang temuan">
+          <form id="form-cari" class="hero-search input-group" action="#barang" role="search">
+            <input id="input-cari" type="search" class="form-control" placeholder="Cari barang, misalnya dompet hitam" aria-label="Cari barang temuan" autocomplete="off">
             <button class="btn btn-marigold" type="submit">Cari</button>
           </form>
         </div>
@@ -64,13 +66,13 @@
         <div class="col-lg-5 mt-5 mt-lg-0">
           <div class="row g-3 text-center">
             <div class="col-4">
-              <div class="stat"><strong>6</strong><span>Barang kembali</span></div>
+              <div class="stat"><strong data-stat="kembali" data-dasar="6">6</strong><span>Barang kembali</span></div>
             </div>
             <div class="col-4">
-              <div class="stat"><strong>6</strong><span>Sedang dicari</span></div>
+              <div class="stat"><strong data-stat="dicari" data-dasar="6">6</strong><span>Sedang dicari</span></div>
             </div>
             <div class="col-4">
-              <div class="stat"><strong>3</strong><span>Titik serah</span></div>
+              <div class="stat"><strong data-stat="serah" data-dasar="3">3</strong><span>Titik serah</span></div>
             </div>
           </div>
         </div>
@@ -127,77 +129,108 @@
         <a href="#" class="btn btn-outline-petrol btn-sm">Lihat semua</a>
       </div>
 
-      <div class="row g-4">
-        <div class="col-sm-6 col-lg-4">
+      <p id="cari-info" class="small text-muted mb-3" aria-live="polite" hidden></p>
+      <div id="cari-kosong" class="alert alert-warning" role="status" hidden>
+        Tidak ada barang yang cocok dengan pencarianmu. Coba kata kunci lain, atau
+        <a href="lapor.html" class="alert-link">laporkan barang hilangmu</a>.
+      </div>
+
+      <div id="daftar-barang" class="row g-4">
+        <div class="col-sm-6 col-lg-4" data-id="b1">
           <div class="card item-card h-100">
            <div class="item-thumb tone-1"><img src="dompet.jpg" alt="Dompet kulit hitam"></div>
             <div class="card-body">
               <span class="badge badge-tag">Dompet</span>
               <h3>Dompet kulit hitam</h3>
               <p class="meta">Ditemukan di Perpustakaan Farmasit<br>20 Oktober 2026</p>
-              <a href="klaim.html" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
+              <a href="klaim.html?id=b1" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
             </div>
           </div>
         </div>
 
-        <div class="col-sm-6 col-lg-4">
+        <div class="col-sm-6 col-lg-4" data-id="b2">
           <div class="card item-card h-100">
             <div class="item-thumb tone-2"><img src="kuncimotor.jpg" alt="kunci"></div>
             <div class="card-body">
               <span class="badge badge-tag">Kunci</span>
               <h3>Kunci motor dengan gantungan biru</h3>
-              <p class="meta">Ditemukan di Parkiran Teknik<br>19 Oktober 2026</p>
-              <a href="klaim.html" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
+              <p class="meta">Ditemukan di Parkiran Fakultas Ekonomi dan Bisnis<br>19 Oktober 2026</p>
+              <a href="klaim.html?id=b2" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
             </div>
           </div>
         </div>
 
-        <div class="col-sm-6 col-lg-4">
+        <div class="col-sm-6 col-lg-4" data-id="b3">
           <div class="card item-card h-100">
             <div class="item-thumb tone-3"><img src="casing.jpg" alt="casing"></div>
             <div class="card-body">
               <span class="badge badge-tag">Elektronik</span>
               <h3>Ponsel casing transparan</h3>
               <p class="meta">Ditemukan di Kantin Teknik<br>18 Oktober 2026</p>
-              <a href="#" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
+              <a href="klaim.html?id=b3" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
             </div>
           </div>
         </div>
 
-        <div class="col-sm-6 col-lg-4">
+        <div class="col-sm-6 col-lg-4" data-id="b4">
           <div class="card item-card h-100">
             <div class="item-thumb tone-4"><img src="tas.jpg" alt="tas"></div>
             <div class="card-body">
               <span class="badge badge-tag">Tas</span>
               <h3>Tas ransel putih</h3>
               <p class="meta">Ditemukan di Ruang Kelas 307<br>17 Oktober 2026</p>
-              <a href="#" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
+              <a href="klaim.html?id=b4" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
             </div>
           </div>
         </div>
 
-        <div class="col-sm-6 col-lg-4">
+        <div class="col-sm-6 col-lg-4" data-id="b5">
           <div class="card item-card h-100">
             <div class="item-thumb tone-5"><img src="emoney.jpg" alt="kartu"></div>
             <div class="card-body">
               <span class="badge badge-tag">Kartu</span>
               <h3>Kartu e-money</h3>
               <p class="meta">Ditemukan di Halte Kampus<br>16 Oktober 2026</p>
-              <a href="#" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
+              <a href="klaim.html?id=b5" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
             </div>
           </div>
         </div>
 
-        <div class="col-sm-6 col-lg-4">
+        <div class="col-sm-6 col-lg-4" data-id="b6">
           <div class="card item-card h-100">
             <div class="item-thumb tone-6"><img src="botol.jpg" alt="botol"></div>
             <div class="card-body">
               <span class="badge badge-tag">Lainnya</span>
               <h3>Botol minum stainless hijau</h3>
               <p class="meta">Ditemukan di Lapangan Hukum<br>15 Oktober 2026</p>
-              <a href="#" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
+              <a href="klaim.html?id=b6" class="btn btn-petrol btn-sm w-100">Ajukan klaim</a>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="peta" class="section">
+    <div class="container">
+      <div class="section-head text-center">
+        <h2>Peta barang temuan</h2>
+        <p>Lihat di mana barang ditemukan dan titik serah terima terdekat.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="peta-wrap">
+            <div id="peta-temuan" class="peta" role="application" aria-label="Peta lokasi barang temuan"></div>
+          </div>
+          <div class="d-flex flex-wrap gap-3 align-items-center mt-3 small">
+            <span class="d-flex align-items-center gap-2"><span class="legend legend--barang"></span> Barang temuan</span>
+            <span class="d-flex align-items-center gap-2"><span class="legend legend--serah"></span> Titik serah terima</span>
+            <button id="btn-lokasi-saya" type="button" class="btn btn-outline-petrol btn-sm ms-auto">Lokasi saya</button>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div id="daftar-peta" class="peta-daftar"></div>
         </div>
       </div>
     </div>
@@ -233,6 +266,7 @@
             <li><a href="#beranda">Beranda</a></li>
             <li><a href="#cara-kerja">Cara kerja</a></li>
             <li><a href="#barang">Barang temuan</a></li>
+            <li><a href="#peta">Peta</a></li>
           </ul>
         </div>
         <div class="col-6 col-md-4">
@@ -249,5 +283,10 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="peta.js"></script>
+  <script src="beranda.js"></script>
+  <script src="cari.js"></script>
 </body>
 </html>
