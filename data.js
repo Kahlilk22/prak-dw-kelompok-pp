@@ -5,6 +5,7 @@
 window.Findora = (function () {
   var KEY_BARANG = 'findora_barang';
   var KEY_KLAIM = 'findora_klaim';
+  var KEY_HAPUS = 'findora_hapus'; // id barang bawaan (b1..b6) yang sudah dihapus
   var BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
                'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
@@ -26,6 +27,28 @@ window.Findora = (function () {
       var daftar = baca(KEY_BARANG, []);
       daftar.unshift(b); // terbaru di depan
       return tulis(KEY_BARANG, daftar);
+    },
+
+    /* Hapus barang apa pun (bawaan maupun yang dilaporkan lewat form), beserta klaimnya */
+    hapusBarang: function (id) {
+      var daftar = baca(KEY_BARANG, []).filter(function (b) { return b.id !== id; });
+      var k = baca(KEY_KLAIM, {});
+      delete k[id];
+      var ok = tulis(KEY_BARANG, daftar) && tulis(KEY_KLAIM, k);
+      if (/^b\d+$/.test(id)) {
+        var h = baca(KEY_HAPUS, []);
+        if (h.indexOf(id) === -1) h.push(id);
+        ok = tulis(KEY_HAPUS, h) && ok;
+      }
+      return ok;
+    },
+
+    dihapus: function () { return baca(KEY_HAPUS, []); },
+
+    batalkanKlaim: function (id) {
+      var k = baca(KEY_KLAIM, {});
+      delete k[id];
+      return tulis(KEY_KLAIM, k);
     },
 
     klaim: function () { return baca(KEY_KLAIM, {}); },
