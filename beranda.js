@@ -45,12 +45,18 @@
     return kol;
   }
 
-  // 1. Barang baru tampil paling depan
+  // buang kartu bawaan yang dihapus
+  var terhapus = Findora.dihapus();
+  Array.prototype.forEach.call(grid.querySelectorAll('[data-id]'), function (kol) {
+    if (terhapus.indexOf(kol.getAttribute('data-id')) !== -1) kol.parentNode.removeChild(kol);
+  });
+
+  // 1. Barang baru, tampil panling depan
   var frag = document.createDocumentFragment();
   Findora.barangBaru().forEach(function (b, i) { frag.appendChild(kartuBaru(b, i)); });
   grid.insertBefore(frag, grid.firstChild);
 
-  // 2. Barang yang sudah diklaim, idak bisa di klaim lagi
+  // 2. barang yang di klam tidak bisa di ajukan klaim lagi
   Array.prototype.forEach.call(grid.querySelectorAll('[data-id]'), function (kol) {
     if (!Findora.sudahDiklaim(kol.getAttribute('data-id'))) return;
 
@@ -66,10 +72,36 @@
       nonaktif.type = 'button';
       nonaktif.disabled = true;
       tombol.parentNode.replaceChild(nonaktif, tombol);
+
+      var batal = buat('button', 'btn btn-link btn-sm w-100 mt-1', 'Batalkan klaim');
+      batal.type = 'button';
+      batal.addEventListener('click', function () {
+        if (confirm('Batalkan klaim untuk barang ini?')) {
+          Findora.batalkanKlaim(kol.getAttribute('data-id'));
+          window.location.reload();
+        }
+      });
+      nonaktif.parentNode.appendChild(batal);
     }
   });
 
-  // 3. Statistik di bagian atas ikut data
+  // 3. Tombol hapus setiap kartu
+  Array.prototype.forEach.call(grid.querySelectorAll('[data-id]'), function (kol) {
+    var id = kol.getAttribute('data-id');
+    var judul = kol.querySelector('h3');
+    var nama = judul ? judul.textContent : 'barang ini';
+    var hapus = buat('button', 'btn btn-link btn-sm text-danger w-100 mt-1', 'Hapus barang');
+    hapus.type = 'button';
+    hapus.addEventListener('click', function () {
+      if (confirm('Hapus "' + nama + '" dari daftar?')) {
+        Findora.hapusBarang(id);
+        window.location.reload();
+      }
+    });
+    kol.querySelector('.card-body').appendChild(hapus);
+  });
+
+  // 4. Statistik di bagian atas ikut data
   function setStat(nama, nilai) {
     var el = document.querySelector('[data-stat="' + nama + '"]');
     if (el) el.textContent = nilai;
@@ -78,6 +110,6 @@
     var el = document.querySelector('[data-stat="' + nama + '"]');
     return el ? parseInt(el.getAttribute('data-dasar'), 10) || 0 : 0;
   }
-  setStat('dicari', dasar('dicari') + Findora.barangBaru().length); // tiap laporan baru = 1 barang sedang dicari
+  setStat('dicari', Math.max(0, dasar('dicari') - terhapus.length + Findora.barangBaru().length)); // tiap laporan baru = 1 barang sedang dicari
   setStat('serah', window.JUMLAH_TITIK_SERAH || dasar('serah'));
 })();
