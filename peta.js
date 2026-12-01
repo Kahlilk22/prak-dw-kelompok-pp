@@ -15,6 +15,12 @@
   // Beri id tetap pada barang bawaan (b1..b6), lalu tambahkan barang yang dilaporkan lewat form
   BARANG.forEach(function (b, i) { b.id = 'b' + (i + 1); });
   if (window.Findora) {
+    var terhapus = Findora.dihapus();
+    for (var i = BARANG.length - 1; i >= 0; i--) {
+      if (terhapus.indexOf(BARANG[i].id) !== -1) BARANG.splice(i, 1);
+    }
+  }
+  if (window.Findora) {
     Findora.barangBaru().slice().reverse().forEach(function (b) {
       if (!b.pos) return; // tanpa titik peta -> tidak ada penanda
       BARANG.push({ id: b.id, nama: b.nama, lokasi: b.lokasi, tgl: Findora.tanggal(b.tgl), kat: b.kat, pos: b.pos });
@@ -56,7 +62,7 @@
     return peta;
   }
 
-  /*Landing page: peta barang temuan*/
+  /* ---------- Landing page: peta barang temuan ---------- */
   var elPeta = document.getElementById('peta-temuan');
   if (elPeta) {
     var peta = buatPeta(elPeta, 17);
@@ -142,7 +148,7 @@
     }
   }
 
-  /*Form lapor: pilih lokasi di peta*/
+  /* ---------- Form lapor: pilih lokasi di peta ---------- */
   var elPilih = document.getElementById('peta-pilih');
   if (elPilih) {
     var pp = buatPeta(elPilih, 17);
