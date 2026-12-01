@@ -153,6 +153,12 @@
   <script>
     var pilih = document.getElementById('barang');
 
+    // Sembunyikan barang bawaan yang sudah dihapus
+    var terhapus = Findora.dihapus();
+    Array.prototype.slice.call(pilih.options).forEach(function (o) {
+      if (o.value && terhapus.indexOf(o.value) !== -1) pilih.removeChild(o);
+    });
+
     // Tambahkan barang yang dilaporkan pengguna ke pilihan
     Findora.barangBaru().forEach(function (b) {
       var o = document.createElement('option');
