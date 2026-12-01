@@ -42,6 +42,7 @@ Findora adalah website portal barang hilang dan temuan yang berfungsi sebagai pe
 - HTML
 - CSS
 - Bootstrap
+- JS
 
 ---
 
