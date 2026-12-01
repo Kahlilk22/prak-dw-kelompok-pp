@@ -56,7 +56,7 @@
     return peta;
   }
 
-  /* ---------- Landing page: peta barang temuan ---------- */
+  /*Landing page: peta barang temuan*/
   var elPeta = document.getElementById('peta-temuan');
   if (elPeta) {
     var peta = buatPeta(elPeta, 17);
@@ -142,7 +142,7 @@
     }
   }
 
-  /* ---------- Form lapor: pilih lokasi di peta ---------- */
+  /*Form lapor: pilih lokasi di peta*/
   var elPilih = document.getElementById('peta-pilih');
   if (elPilih) {
     var pp = buatPeta(elPilih, 17);
