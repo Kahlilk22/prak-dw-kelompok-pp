@@ -45,12 +45,12 @@
     return kol;
   }
 
-  // 1. Barang baru tampil paling depan (yang terbaru di urutan pertama)
+  // 1. Barang baru tampil paling depan
   var frag = document.createDocumentFragment();
   Findora.barangBaru().forEach(function (b, i) { frag.appendChild(kartuBaru(b, i)); });
   grid.insertBefore(frag, grid.firstChild);
 
-  // 2. Barang yang sudah diklaim: beri label status dan nonaktifkan tombol
+  // 2. Barang yang sudah diklaim, idak bisa di klaim lagi
   Array.prototype.forEach.call(grid.querySelectorAll('[data-id]'), function (kol) {
     if (!Findora.sudahDiklaim(kol.getAttribute('data-id'))) return;
 
