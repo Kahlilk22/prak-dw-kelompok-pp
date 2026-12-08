@@ -281,6 +281,33 @@ body {
   color: var(--ink);
 }
 
+.form-control-findora.is-invalid {
+  border-color: #C0392B;
+  background-image: none;
+  padding-right: 14px;
+}
+
+.form-control-findora.is-invalid:focus {
+  border-color: #C0392B;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.2);
+}
+
+.input-group-findora .form-control-findora.is-invalid {
+  padding-right: 44px;
+}
+
+.error-findora {
+  display: none;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #C0392B;
+}
+
+.is-invalid ~ .error-findora,
+.input-group-findora.has-error + .error-findora {
+  display: block;
+}
+
 .input-group-findora .form-control-findora {
   padding-right: 44px;
 }

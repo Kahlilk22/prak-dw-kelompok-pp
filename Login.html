@@ -35,41 +35,6 @@
           <h1 class="headline">Temukan barangmu, <span class="mark">kembalikan</span> ke pemiliknya.</h1>
           <p class="lead-text">Lapor kehilangan, unggah barang temuan, dan pantau klaim kamu. Semua ada di Findora.</p>
 
-          <div class="d-flex justify-content-between align-items-baseline mb-2">
-            <h2 class="info-title">Informasi</h2>
-            <a class="info-link" href="#">Lihat semua</a>
-          </div>
-
-          <div class="list-group info-list">
-            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-              <span>
-                <strong>Cara melapor barang hilang</strong>
-                <small>09 September 2026 - Tim Findora</small>
-              </span>
-              <i class="arrow" aria-hidden="true"></i>
-            </a>
-            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-              <span>
-                <strong>Panduan klaim barang temuan</strong>
-                <small>03 Juni 2026 - Tim Findora</small>
-              </span>
-              <i class="arrow" aria-hidden="true"></i>
-            </a>
-            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-              <span>
-                <strong>Tips foto agar barang mudah dikenali</strong>
-                <small>27 Mei 2026 - Tim Findora</small>
-              </span>
-              <i class="arrow" aria-hidden="true"></i>
-            </a>
-            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-              <span>
-                <strong>Titik serah terima barang di sekitarmu</strong>
-                <small>27 Mei 2026 - Tim Findora</small>
-              </span>
-              <i class="arrow" aria-hidden="true"></i>
-            </a>
-          </div>
         </div>
       </aside>
 
@@ -87,16 +52,17 @@
           <h2 class="login-title">Selamat datang kembali!</h2>
           <p class="login-sub">Masuk dengan email atau nomor ponsel kamu.</p>
 
-          <form action="landingpage.html" method="get">
+          <form id="form-login" action="landingpage.html" method="get" novalidate>
             <div class="mb-3">
               <label for="akun" class="form-label">Email / Nomor ponsel</label>
-              <input type="text" class="form-control form-control-findora" id="akun" name="akun" placeholder="nama@email.com" autocomplete="username" required>
+              <input type="text" class="form-control form-control-findora" id="akun" name="akun" placeholder="nama@email.com atau 08123456789" autocomplete="username" aria-describedby="err-akun" required>
+              <div class="error-findora" id="err-akun" role="alert"></div>
             </div>
 
             <div class="mb-1">
               <label for="sandi" class="form-label">Kata sandi</label>
               <div class="input-group input-group-findora">
-                <input type="password" class="form-control form-control-findora" id="sandi" name="sandi" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+                <input type="password" class="form-control form-control-findora" id="sandi" name="sandi" placeholder="Masukkan kata sandi" autocomplete="current-password" aria-describedby="err-sandi" required>
                 <button type="button" class="btn btn-eye" id="toggle-sandi" aria-label="Tampilkan kata sandi" aria-pressed="false">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/>
@@ -104,6 +70,7 @@
                   </svg>
                 </button>
               </div>
+              <div class="error-findora" id="err-sandi" role="alert"></div>
             </div>
             <div class="text-end mb-3">
               <a class="forgot" href="#">Lupa kata sandi?</a>
@@ -112,18 +79,7 @@
             <button type="submit" class="btn btn-findora w-100">Masuk</button>
           </form>
 
-          <div class="divider"><span>Belum punya akun Findora?</span></div>
-
-          <a class="option d-flex align-items-center gap-3" href="landingpage.html">
-            <span class="option-icon option-icon--add" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M19 7v6M16 10h6"/></svg>
-            </span>
-            <span class="flex-grow-1">
-              <strong>Buat akun baru</strong>
-              <small>Daftar gratis untuk mulai melapor atau mengklaim</small>
-            </span>
-            <i class="arrow" aria-hidden="true"></i>
-          </a>
+          <div class="divider"><span>atau</span></div>
 
           <a class="option d-flex align-items-center gap-3" href="landingpage.html#barang">
             <span class="option-icon option-icon--track" aria-hidden="true">
@@ -137,25 +93,12 @@
           </a>
         </div>
 
-        <footer class="login-foot d-flex justify-content-between align-items-center w-100 mt-4">
-          <span class="lang d-inline-flex align-items-center gap-2">
-            <span class="flag" aria-hidden="true"></span> Indonesia
-          </span>
+        <footer class="login-foot d-flex justify-content-end align-items-center w-100 mt-4">
           <span class="copy">&copy; 2026 Findora</span>
         </footer>
       </main>
     </div>
   </div>
-
-  <a class="help" href="#">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 14v-2a8 8 0 0116 0v2"/>
-      <rect x="3" y="13" width="4" height="6" rx="1.5"/>
-      <rect x="17" y="13" width="4" height="6" rx="1.5"/>
-      <path d="M19 19c0 1.5-1.5 2.5-4 2.5"/>
-    </svg>
-    Bantuan
-  </a>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
@@ -167,6 +110,58 @@
       tombol.setAttribute('aria-pressed', tampil);
       tombol.setAttribute('aria-label', tampil ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
       tombol.classList.toggle('on', tampil);
+    });
+
+    // Validasi login: wajib email ATAU nomor ponsel Indonesia yang valid
+    var form = document.getElementById('form-login');
+    var akun = document.getElementById('akun');
+    var errAkun = document.getElementById('err-akun');
+    var errSandi = document.getElementById('err-sandi');
+
+    var polaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    // 08xx..., +628xx..., atau 628xx... (9-13 digit setelah awalan 08)
+    var polaPonsel = /^(\+62|62|0)8[1-9][0-9]{7,11}$/;
+
+    function validAkun(nilai) {
+      var v = nilai.trim();
+      if (polaEmail.test(v)) return true;
+      return polaPonsel.test(v.replace(/[\s-]/g, ''));
+    }
+
+    function tandai(el, pesanEl, pesan) {
+      var group = el.closest('.input-group');
+      el.classList.toggle('is-invalid', !!pesan);
+      if (group) group.classList.toggle('has-error', !!pesan);
+      pesanEl.textContent = pesan || '';
+      pesanEl.style.display = pesan ? 'block' : 'none';
+      el.setAttribute('aria-invalid', pesan ? 'true' : 'false');
+    }
+
+    function cekAkun() {
+      var v = akun.value.trim();
+      var pesan = '';
+      if (!v) pesan = 'Email atau nomor ponsel wajib diisi.';
+      else if (!validAkun(v)) pesan = 'Masukkan email yang valid (nama@email.com) atau nomor ponsel (contoh: 08123456789).';
+      tandai(akun, errAkun, pesan);
+      return !pesan;
+    }
+
+    function cekSandi() {
+      var pesan = input.value ? '' : 'Kata sandi wajib diisi.';
+      tandai(input, errSandi, pesan);
+      return !pesan;
+    }
+
+    akun.addEventListener('input', function () { if (akun.classList.contains('is-invalid')) cekAkun(); });
+    input.addEventListener('input', function () { if (input.classList.contains('is-invalid')) cekSandi(); });
+
+    form.addEventListener('submit', function (e) {
+      var okAkun = cekAkun();
+      var okSandi = cekSandi();
+      if (!okAkun || !okSandi) {
+        e.preventDefault();
+        (okAkun ? input : akun).focus();
+      }
     });
   </script>
 </body>
